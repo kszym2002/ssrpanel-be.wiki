@@ -2,13 +2,13 @@
 - [cloudflare-ddns](https://hub.docker.com/r/oznu/cloudflare-ddns)
 
    ```
-   docker run \
+  docker run \
   -e EMAIL=user@example.com \   #cloudflare邮箱
   -e API_KEY=xxxxxxx \         #cloudflare-ddns API KEY
   -e ZONE=example.com \        #根域名
   -e SUBDOMAIN=subdomain \     #子域名
   oznu/cloudflare-ddns
-        ```
+    ```
 
 - [aliyun-ddns](https://hub.docker.com/r/chenhw2/aliyun-ddns-cli)
 
