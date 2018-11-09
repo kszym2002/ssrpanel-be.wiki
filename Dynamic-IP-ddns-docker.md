@@ -20,3 +20,9 @@
     -e "REDO=600" \          #刷新时间 单位秒
     chenhw2/aliyun-ddns-cli
     ```
+
+- [godaddy-ddns](https://hub.docker.com/r/peteward44/godaddy-ddns/)
+
+- [namecheap-ddns](https://hub.docker.com/r/joshuamorris3/namecheap-ddns-update/)
+
+- [google-ddns](https://hub.docker.com/r/dragoncube/google-domains-ddns/)
