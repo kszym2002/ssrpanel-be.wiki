@@ -11,10 +11,10 @@
 ## 配置修改
 **v2ray**
 - config.json
-    - 已经配置好 `WS`方式 端口`990`  路径为`/bo` 传入端口`7781`
+    - 已经配置好 `WS`方式 端口`990`  WS路径为`/bo` 传入端口`7781`
     - 勿更改`990`端口，此端口不在公网出现不占用你公网端口 
     - 传入端口修改后 请记得之后出现这个端口都要相应更改
-
+    - WS路径更改的 请相应更新 `……/nginx-vhost.d-default_location` 配置下`location /b`
 
 
 <img align="right" src="https://github.com/kszym2002/ssrpanel-be/blob/master/p1.png"/>
