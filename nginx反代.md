@@ -79,5 +79,31 @@
 
 
 
+**网页容器推荐**
+- 推荐一些容器 替换 html-2048 小游戏
+   - aria2-webui 
+
+      ```
+        aria2-webui:
+          image: xujinkai/aria2-with-webui
+          environment:
+            VIRTUAL_HOST: domin.com
+            CERT_NAME: domin.com 
+          volumes:
+            - ./certs:/etc/nginx/certs
+       ```
+    - html5-speedtest
+      ```
+        speedtest-webui:
+          image: ilemonrain/html5-speedtest:alpine
+          environment:
+            VIRTUAL_HOST: domin.com
+            CERT_NAME: domin.com 
+          volumes:
+            - ./certs:/etc/nginx/certs
+       ```
+
+
+
 
      
