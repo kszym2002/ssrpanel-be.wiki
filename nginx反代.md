@@ -44,7 +44,10 @@
 
 **nginx**
 
+
 <img align="right" src="https://github.com/kszym2002/ssrpanel-be/blob/master/p2.png"/>
+
+
 
 
 - docker-compose.yml
@@ -52,6 +55,13 @@
          - environment:
               - `- VIRTUAL_HOST: domin.com`  与你的域名一致
               - `- CERT_NAME: domin.com`   与你的证书名称一致 
+
+
+
+
+
+
+
 
 
 **ssrmu**
