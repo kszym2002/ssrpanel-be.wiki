@@ -20,8 +20,8 @@
     - `node.id=1` 与前端ID一致
     - `node.traffic-rate=1.0` 与前端流量比一致
     - 数据库部分修改成自己的
-- docker-compose.yml
 <img align="right" src="https://github.com/kszym2002/ssrpanel-be/blob/master/p1.png"/>
+- docker-compose.yml
     - 当你的传入端口发生改变 请修改 
         - `ports:`
         - `- "7781:7781"`
