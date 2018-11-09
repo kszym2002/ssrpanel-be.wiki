@@ -13,7 +13,7 @@
      
 `cd /root/nginx`
 
-- 部署v2ray+nginx+ws+tls 和 ssrmu
+- 部署全部容器
      
 `docker-compose up -d`
 
