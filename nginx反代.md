@@ -48,7 +48,8 @@
 <img align="right" src="https://github.com/kszym2002/ssrpanel-be/blob/master/p2.png"/>
 
 
-
+- certs文件夹
+    - 存放了证书 `自定义名称.crt` `自定义名称.key` 可以使用acme.sh签发之后做软链到这里 有空会写在容器中完成签发
 
 - docker-compose.yml
     - 只需修改反代的网页容器 实例中为html-2048小游戏容器 
