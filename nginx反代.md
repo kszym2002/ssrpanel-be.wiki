@@ -14,24 +14,45 @@
     - 已经配置好 `WS`方式 端口`990`  路径为`/bo` 传入端口`7781`
     - 勿更改`990`端口，此端口不在公网出现不占用你公网端口 
     - 传入端口修改后 请记得之后出现这个端口都要相应更改
+
+
+
+<img align="right" src="https://github.com/kszym2002/ssrpanel-be/blob/master/p1.png"/>
+
+
+
 - config.properties
     - `v2ray.grpc.port=7781` 与修改后的传入端口一致
     - `v2ray.alter-id=16` 与前端一致
     - `node.id=1` 与前端ID一致
     - `node.traffic-rate=1.0` 与前端流量比一致
     - 数据库部分修改成自己的
-<img align="right" src="https://github.com/kszym2002/ssrpanel-be/blob/master/p1.png"/>
+
+
+
+
+
+
 - docker-compose.yml
     - 当你的传入端口发生改变 请修改 
         - `ports:`
         - `- "7781:7781"`
 
+
+
+
+
 **nginx**
+
+<img align="right" src="https://github.com/kszym2002/ssrpanel-be/blob/master/p2.png"/>
+
+
 - docker-compose.yml
     - 只需修改反代的网页容器 实例中为html-2048小游戏容器 
          - environment:
               - `- VIRTUAL_HOST: domin.com`  与你的域名一致
               - `- CERT_NAME: domin.com`   与你的证书名称一致 
+
 
 **ssrmu**
 - user-config 
