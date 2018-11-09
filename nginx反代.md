@@ -91,6 +91,9 @@
             CERT_NAME: domin.com 
           volumes:
             - ./certs:/etc/nginx/certs
+          depends_on:
+            - v2ray
+            - nginx
        ```
     - html5-speedtest
       ```
@@ -101,6 +104,9 @@
             CERT_NAME: domin.com 
           volumes:
             - ./certs:/etc/nginx/certs
+          depends_on:
+            - v2ray
+            - nginx
        ```
 
 
