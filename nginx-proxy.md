@@ -34,12 +34,12 @@
 `docker-compose restart v2ray/ssrmu/nginx`
 
 - 更新容器到最新
-  ```
+```
 docker-compose stop
 docker-compose rm
 docker-compose pull
 docker-composer up -d
-    ```     
+ ```     
 
      
 ## 配置修改
