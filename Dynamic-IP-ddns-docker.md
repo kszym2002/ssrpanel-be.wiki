@@ -26,3 +26,5 @@
 - [namecheap-ddns](https://hub.docker.com/r/joshuamorris3/namecheap-ddns-update/)
 
 - [google-ddns](https://hub.docker.com/r/dragoncube/google-domains-ddns/)
+
+- [nameesilo-ddns](https://hub.docker.com/r/muffinking/namesilo_ddns/)
