@@ -8,6 +8,28 @@
     - `wget https://github.com/kszym2002/ssrpanel-be/releases/download/nginx/nginx.zip`
     - `unzip nginx.zip -d nginx`
 
+## docker-compose 使用说明
+- 进入实例目录
+     `cd /root/nginx`
+- 部署v2ray+nginx+ws+tls 和 ssrmu
+     `docker-compose up -d`
+- 查询全部容器log
+     `docker-compose logs`
+- 查询部分容器log
+     `docker-compose logs v2ray/ssrmu`
+- 重启全部容器
+     `docker-compose restart`
+- 重启部分容器
+     `docker-compose restart v2ray/ssrmu/nginx`
+- 更新容器到最新
+     ```
+         docker-compose stop
+         docker-compose rm
+         docker-compose pull
+         docker-composer up -d
+    ```     
+
+     
 ## 配置修改
 **v2ray**
 - config.json
