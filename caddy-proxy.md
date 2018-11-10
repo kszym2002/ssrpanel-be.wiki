@@ -4,9 +4,9 @@
 - 安装docker-compose 执行
     - `curl -L "https://github.com/docker/compose/releases/download/1.23.1/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose`
     - `chmod +x /usr/local/bin/docker-compose`
-- 下载 [nginx.zip](https://github.com/kszym2002/ssrpanel-be/releases/download/nginx/nginx.zip) 并且解压
-    - `wget https://github.com/kszym2002/ssrpanel-be/releases/download/nginx/nginx.zip`
-    - `unzip nginx.zip -d nginx`
+- 下载 [nginx.zip](https://github.com/kszym2002/ssrpanel-be/releases/download/nginx/caddy.zip) 并且解压
+    - `wget https://github.com/kszym2002/ssrpanel-be/releases/download/nginx/caddy.zip`
+    - `unzip caddy.zip -d caddy`
 
 ## docker-compose 使用说明
 - 进入实例目录
@@ -49,11 +49,6 @@ docker-composer up -d
     - 勿更改`990`端口，此端口不在公网出现不占用你公网端口 
     - 传入端口修改后 请记得之后出现这个端口都要相应更改
     - WS路径更改的 请相应更新 `……/caddy/caddyfile` 配置下`proxy /panda localhost:990`
-
-
-<img align="right" src="https://github.com/kszym2002/ssrpanel-be/blob/master/p1.png"/>
-
-
 
 - config.properties
     - `v2ray.grpc.port=7781` 与修改后的传入端口一致
