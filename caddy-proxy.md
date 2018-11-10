@@ -4,7 +4,7 @@
 - 安装docker-compose 执行
     - `curl -L "https://github.com/docker/compose/releases/download/1.23.1/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose`
     - `chmod +x /usr/local/bin/docker-compose`
-- 下载 [nginx.zip](https://github.com/kszym2002/ssrpanel-be/releases/download/nginx/caddy.zip) 并且解压
+- 下载 [caddy.zip](https://github.com/kszym2002/ssrpanel-be/releases/download/nginx/caddy.zip) 并且解压
     - `wget https://github.com/kszym2002/ssrpanel-be/releases/download/nginx/caddy.zip`
     - `unzip caddy.zip -d caddy`
 
