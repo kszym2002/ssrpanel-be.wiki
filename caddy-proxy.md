@@ -1,4 +1,5 @@
 ## 前期准备
+- [bbr的正确开启方式](https://www.dcc.cat/bbr/) 用一键包只会抓取最新内核 错误比较多
 - ubuntu、debian的系统 执行 `curl -fsSL get.docker.com | sh`
 - centos的系统 使用 [vinga](https://vinga.tech/docker-centos) 大佬的方法进行安装
 - 安装docker-compose 执行
