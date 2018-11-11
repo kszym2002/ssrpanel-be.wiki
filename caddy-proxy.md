@@ -38,7 +38,7 @@
 ```
 docker-compose down
 docker-compose pull
-docker-composer up -d
+docker-compose up -d
  ```     
 
      
