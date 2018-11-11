@@ -6,7 +6,7 @@
     - `curl -L "https://github.com/docker/compose/releases/download/1.23.1/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose`
     - `chmod +x /usr/local/bin/docker-compose`
 - 下载 [caddy.zip](https://github.com/kszym2002/ssrpanel-be/releases/download/nginx/caddy.zip) 并且解压
-    - `wget https://github.com/kszym2002/ssrpanel-be/releases/download/nginx/caddy.zip`
+    - `wget https://github.com/kszym2002/ssrpanel-be/releases/download/caddy/caddy.zip`
     - `unzip caddy.zip -d caddy`
 
 ## docker-compose 使用说明
