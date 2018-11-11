@@ -35,8 +35,7 @@
 
 - 更新容器到最新
 ```
-docker-compose stop
-docker-compose rm
+docker-compose down
 docker-compose pull
 docker-composer up -d
  ```     
