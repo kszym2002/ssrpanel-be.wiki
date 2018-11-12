@@ -12,7 +12,7 @@
 ## docker-compose 使用说明
 - 进入实例目录
      
-`cd /root/nginx`
+`cd /root/caddy`
 
 - 部署全部容器
      
