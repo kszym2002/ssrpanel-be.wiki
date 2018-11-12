@@ -78,18 +78,29 @@ docker-compose up -d
 
 **nginx**
 
+**nginx-ssl**
 
-<img align="right" src="https://github.com/kszym2002/ssrpanel-be/blob/master/p2.png"/>
+- 两个容器不用作 任何调整 除非你想更换端口
 
 
-- certs文件夹
-    - 存放了证书 `自定义名称.crt` `自定义名称.key` 可以使用acme.sh签发之后做软链到这里 有空会写在容器中完成签发
 
-- docker-compose.yml
-    - 只需修改反代的网页容器 实例中为html-2048小游戏容器 
-         - environment:
-              - `- VIRTUAL_HOST: domin.com`  与你的域名一致
-              - `- CERT_NAME: domin.com`   与你的证书名称一致 
+
+
+
+**html-2048**
+- docker-compose.yml 
+     需要更改如下变量，自动签发证书，自动续订。默认证书RSA 4096bit
+       ```
+               environment:
+                 LETSENCRYPT_HOST: domin.com
+                 LETSENCRYPT_EMAIL: email
+                 VIRTUAL_HOST: domin.com
+      ```
+
+
+
+
+
 
 
 
