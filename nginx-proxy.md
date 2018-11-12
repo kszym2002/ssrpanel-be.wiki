@@ -132,8 +132,9 @@ docker-compose up -d
         aria2-webui:
           image: xujinkai/aria2-with-webui
           environment:
+            LETSENCRYPT_HOST: domin.com
+            LETSENCRYPT_EMAIL: email
             VIRTUAL_HOST: domin.com
-            CERT_NAME: domin.com 
           volumes:
             - ./certs:/etc/nginx/certs
           depends_on:
@@ -145,8 +146,9 @@ docker-compose up -d
         speedtest-webui:
           image: ilemonrain/html5-speedtest:alpine
           environment:
-            VIRTUAL_HOST: domin.com
-            CERT_NAME: domin.com 
+             LETSENCRYPT_HOST: domin.com
+             LETSENCRYPT_EMAIL: email
+             VIRTUAL_HOST: domin.com
           volumes:
             - ./certs:/etc/nginx/certs
           depends_on:
