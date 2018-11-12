@@ -40,7 +40,9 @@ docker-compose down
 docker-compose pull
 docker-compose up -d
  ```     
-
+- 卸载全部容器
+     
+`docker-compose down`
      
 ## 配置修改
 **v2ray**
