@@ -90,12 +90,12 @@ docker-compose up -d
 **html-2048**
 - docker-compose.yml 
      需要更改如下变量，自动签发证书，自动续订。默认证书RSA 4096bit
-       ```
+ ```
                environment:
                  LETSENCRYPT_HOST: domin.com
                  LETSENCRYPT_EMAIL: email
                  VIRTUAL_HOST: domin.com
-      ```
+ ```
 
 
 
