@@ -171,7 +171,21 @@ docker-compose up -d
             - v2ray
             - nginx
        ```
-
+- snake (贪吃蛇)
+      ```
+        snake:
+          image: stembolt/battle_snake
+          environment:
+             VIRTUAL_PORT: 4000
+             LETSENCRYPT_HOST: domin.com
+             LETSENCRYPT_EMAIL: email
+             VIRTUAL_HOST: domin.com
+          volumes:
+            - ./certs:/etc/nginx/certs
+          depends_on:
+            - v2ray
+            - nginx
+       ```
 
 
 
