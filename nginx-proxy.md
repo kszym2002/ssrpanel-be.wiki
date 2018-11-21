@@ -157,6 +157,21 @@ docker-compose up -d
             - v2ray
             - nginx
        ```
+    - tetris (俄罗斯方块)
+      ```
+        tetris:
+          image: uzyexe/tetris
+          environment:
+             LETSENCRYPT_HOST: domin.com
+             LETSENCRYPT_EMAIL: email
+             VIRTUAL_HOST: domin.com
+          volumes:
+            - ./certs:/etc/nginx/certs
+          depends_on:
+            - v2ray
+            - nginx
+       ```
+
 
 
 
