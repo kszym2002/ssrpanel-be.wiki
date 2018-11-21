@@ -172,9 +172,8 @@ docker-compose up -d
             - nginx
        ```
 
-- snake (贪吃蛇)
-
-      ```
+    - snake (贪吃蛇)
+       ```
         snake:
           image: stembolt/battle_snake
           environment:
