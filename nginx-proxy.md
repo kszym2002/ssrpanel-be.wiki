@@ -171,7 +171,9 @@ docker-compose up -d
             - v2ray
             - nginx
        ```
+
 - snake (贪吃蛇)
+
       ```
         snake:
           image: stembolt/battle_snake
