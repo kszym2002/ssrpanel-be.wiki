@@ -15,7 +15,7 @@
 ​         - 旧版本的Docker可能被称为Docker或者Docker-engine,如果这些已经被安装到系统中,为了正常安装.需要将他们已经他们的依赖卸载.
 
 
-
+```
 sudo yum remove docker \
                   docker-common \
                   container-selinux \
@@ -23,7 +23,7 @@ sudo yum remove docker \
                   docker-engine \
                   docker-engine-selinux  
 
-
+```
 ## 关于卸载的一些提示:
 
 如果yum提示这些没有安装.请放心这是可以的.
