@@ -31,13 +31,23 @@ sudo yum-config-manager \
     https://download.docker.com/linux/centos/docker-ce.repo
 ```
 更新仓库源
+
 `sudo yum makecache fast`
+
 注意.如果你是第一次安装Docker.会提示接受gpg密钥.接受即可
+
 从仓库安装Docker-CE
+
 `sudo yum install docker-ce`
+
 安装制定版本的Docker
+
 `sudo yum install docker-ce-<VERSION>`
+
 启动Docker
+
 `sudo systemctl start docker`
+
 设置Docker开机启动
+
 `sudo systemctl enable docker`
