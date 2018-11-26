@@ -8,18 +8,21 @@
 ## 系统要求
 ​    - 要安装Docker-CE,你需要将你的系统升级到CentOS7并且确认是64位版本.即x86_x64
 
-    - 检查本机docker版本
-          - 请先使用docker version检查本机原来的docker版本.如果显示为docker ce 17.06等字样则无需重新安装已经为最新版本
-     - 卸载旧版本的Docker
-​          - 旧版本的Docker可能被称为Docker或者Docker-engine,如果这些已经被安装到系统中,为了正常安装.需要将他们已经他们的依赖卸载.
-```
+   - 检查本机docker版本
+        - 请先使用docker version检查本机原来的docker版本.如果显示为docker ce 17.06等字样则无需重新安装已经为最新版本
+
+    - 卸载旧版本的Docker
+​         - 旧版本的Docker可能被称为Docker或者Docker-engine,如果这些已经被安装到系统中,为了正常安装.需要将他们已经他们的依赖卸载.
+
+
+
 sudo yum remove docker \
                   docker-common \
                   container-selinux \
                   docker-selinux \
                   docker-engine \
                   docker-engine-selinux  
-```
+
 
 ## 关于卸载的一些提示:
 
