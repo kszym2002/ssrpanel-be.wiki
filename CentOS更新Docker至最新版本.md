@@ -1,9 +1,9 @@
 
-#介绍
+## 介绍
 
 经过多次的更新迭代.从Docker到Docker-engine再到现在的Docker-CE/EE.Docker的版本号也一路飙升.现在已经到了17.05.然而如果用户从CentOS的官方仓库获取Docker的话.只能获得老版本的Docker.无法使用最新Docker的各种特性.故本教程旨在引导用户将系统中的Docker更新至最新版本.
 
-#系统要求
+## 系统要求
 
  ​要安装Docker-CE,你需要将你的系统升级到CentOS7并且确认是64位版本.即x86_x64
 
@@ -18,7 +18,7 @@ sudo yum remove docker \
                   docker-engine \
                   docker-engine-selinux
 ```
-##关于卸载的一些提示:
+## 关于卸载的一些提示:
 如果yum提示这些没有安装.请放心这是可以的.
 所有默认在/var/lib/Docker/的镜像.容器.数据.网络等等都会被保留.
 使用仓库安装最新版Docker
