@@ -1,3 +1,14 @@
+## 更新日志
+2018/11/26 
+- docker-compose 
+     - caddy容器使用了0.11.0-no-stats 使用新版本之前 请一定要先docker-compose down  不然肯定出错
+     - caddy 让证书持久化了 这样在docker-compose down之后docker-compose up -d 不用重复申请证书了      
+- 简化了Caddyfile的编写 现在只要修改一处 域名 和 邮箱 ，其实邮箱可以不写 直接把tls删除 但是这样通知不到你域名证书到期
+- caddy部分我没有怎么用心 如果有疑难杂症 请和我说 不望指教 我还是没完美 写好这些东西 
+           
+
+
+
 ## 前期准备
 - [bbr的正确开启方式](https://www.dcc.cat/bbr/) 用一键包只会抓取最新内核 错误比较多
 - ubuntu、debian的系统 执行 `curl -fsSL get.docker.com | sh`
