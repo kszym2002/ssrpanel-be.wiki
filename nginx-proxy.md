@@ -1,3 +1,6 @@
+## v2ray 与  ssrmu 版本选择问题
+[请看这里](https://github.com/kszym2002/ssrpanel-be/wiki/ssrmu-%E4%B8%8E-v2ray-%E5%AE%B9%E5%99%A8%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97-%E4%B8%8E%E7%89%88%E6%9C%AC%E9%80%89%E6%8B%A9)
+
 ## 前期准备
 - [bbr的正确开启方式](https://www.dcc.cat/bbr/) 用一键包只会抓取最新内核 错误比较多
 - ubuntu、debian的系统 执行 `curl -fsSL get.docker.com | sh`
