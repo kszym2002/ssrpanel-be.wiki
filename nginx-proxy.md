@@ -29,6 +29,10 @@ pip install docker-compose
      
 `docker-compose up -d`
 
+- 只部署ssrmu容器
+
+`docker-compose up -d ssrmu`
+
 - 查询全部容器log
     
  `docker-compose logs`
