@@ -3,13 +3,13 @@
 
 ## 更新日志
 - 2018/12/16
-- ssrpanel-v2ray 版本升级到 0.0.3 启用新的分支 `easonsummer/ssrpanel-v2ray-docker:0.0.3`
+     - ssrpanel-v2ray 版本升级到 0.0.3 启用新的分支 `easonsummer/ssrpanel-v2ray-docker:0.0.3`
 - 2018/11/26 
-- docker-compose 
-     - caddy 容器使用了0.11.0-no-stats 使用新版本之前 请一定要先docker-compose down  不然肯定出错
-     - caddy 现在证书持久化放在caddy/.caddy 这样在docker-compose down之后docker-compose up -d 不用重复申请证书了      
-- 简化了Caddyfile的编写 现在只要修改一处 域名 和 邮箱 ，其实邮箱可以不写 直接把tls删除 但是这样通知不到你域名证书到期
-- caddy部分我没有怎么用心 如果有疑难杂症 请和我说 不望指教 我还是没完美 写好这些东西 
+     - docker-compose 
+          - caddy 容器使用了0.11.0-no-stats 使用新版本之前 请一定要先docker-compose down  不然肯定出错
+          - caddy 现在证书持久化放在caddy/.caddy 这样在docker-compose down之后docker-compose up -d 不用重复申请证书了      
+     - 简化了Caddyfile的编写 现在只要修改一处 域名 和 邮箱 ，其实邮箱可以不写 直接把tls删除 但是这样通知不到你域名证书到期
+     - caddy部分我没有怎么用心 如果有疑难杂症 请和我说 不望指教 我还是没完美 写好这些东西 
            
 
 
