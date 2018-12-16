@@ -96,7 +96,7 @@ docker-compose up -d
 
 
 - docker-compose.yml
-    - 当你的传入端口发生改变 请修改 
+    - 当你的传入端口发生改变 请修改 (0.0.3以上不用管)
         - `ports:`
         - `- "7781:7781"`
 
