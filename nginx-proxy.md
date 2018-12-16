@@ -1,6 +1,11 @@
 ## v2ray 与  ssrmu 版本选择问题
 [请看这里](https://github.com/kszym2002/ssrpanel-be/wiki/ssrmu-%E4%B8%8E-v2ray-%E5%AE%B9%E5%99%A8%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97-%E4%B8%8E%E7%89%88%E6%9C%AC%E9%80%89%E6%8B%A9)
 
+## 更新日志
+2018/12/16
+- ssrpanel-v2ray 版本升级到 0.0.3 启用新的分支 easonsummer/ssrpanel-v2ray-docker:0.0.3
+
+
 ## 前期准备
 - [bbr的正确开启方式](https://www.dcc.cat/bbr/) 用一键包只会抓取最新内核 错误比较多（centos 可能需要自己寻找方式）
 - ubuntu、debian、centos7 的系统 执行 `curl -fsSL get.docker.com | sh`
@@ -15,10 +20,13 @@ yum -y install epel-release
 yum -y install python-pip
 pip install docker-compose
 ```
+- 下载 0.0.3 [nginx-0.0.3.zip](https://github.com/kszym2002/ssrpanel-be/releases/download/nginx-0.0.3/nginx-0.0.3.zip)
 
-- 下载 [nginx.zip](https://github.com/kszym2002/ssrpanel-be/releases/download/nginx/nginx.zip) 并且解压
-    - `wget https://github.com/kszym2002/ssrpanel-be/releases/download/nginx/nginx.zip`
-    - `unzip nginx.zip -d nginx`
+- 下载 [nginx.zip](https://github.com/kszym2002/ssrpanel-be/releases/download/nginx/nginx.zip) 
+
+- 解压
+    - `wget https://github.com/kszym2002/ssrpanel-be/releases/download/nginx-0.0.3/nginx-0.0.3.zip`
+    - `unzip nginx-0.0.3.zip -d nginx`
 
 ## docker-compose 使用说明
 - 进入实例目录
@@ -62,7 +70,7 @@ docker-compose up -d
 ## 配置修改
 **v2ray**
 - config.json
-    - 已经配置好 `WS`方式 端口`990`  WS路径为`/panda` 传入端口`7781`
+    - 已经配置好 `WS`方式 端口`990`  WS路径为`/panda` [传入端口`7781(0.0.3以上不用管)]`
     - 勿更改`990`端口，此端口不在公网出现不占用你公网端口 
     - 传入端口修改后 请记得之后出现这个端口都要相应更改
     - WS路径更改的 请相应更新 `……/nginx-vhost.d-default_location` 配置下`location /panda`
@@ -73,7 +81,7 @@ docker-compose up -d
 
 
 - config.properties
-    - `v2ray.grpc.port=7781` 与修改后的传入端口一致
+    - `v2ray.grpc.port=7781` 与修改后的传入端口一致 (0.0.3以上不用管)
     - `v2ray.alter-id=16` 与前端一致
     - `node.id=1` 与前端ID一致
     - `node.traffic-rate=1.0` 与前端流量比一致
@@ -85,7 +93,7 @@ docker-compose up -d
 
 
 - docker-compose.yml
-    - 当你的传入端口发生改变 请修改 
+    - 当你的传入端口发生改变 请修改 (0.0.3以上不用管)
         - `ports:`
         - `- "7781:7781"`
 
