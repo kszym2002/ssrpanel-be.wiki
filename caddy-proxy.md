@@ -3,7 +3,7 @@
 
 ## 更新日志
 2018/12/16
-- ssrpanel-v2ray 版本升级到 0.0.3 启用新的分支 easonsummer/ssrpanel-v2ray-docker:0.0.3
+- ssrpanel-v2ray 版本升级到 0.0.3 启用新的分支 `easonsummer/ssrpanel-v2ray-docker:0.0.3`
 2018/11/26 
 - docker-compose 
      - caddy 容器使用了0.11.0-no-stats 使用新版本之前 请一定要先docker-compose down  不然肯定出错
