@@ -2,6 +2,9 @@
 [请看这里](https://github.com/kszym2002/ssrpanel-be/wiki/ssrmu-%E4%B8%8E-v2ray-%E5%AE%B9%E5%99%A8%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97-%E4%B8%8E%E7%89%88%E6%9C%AC%E9%80%89%E6%8B%A9)
 
 ## 更新日志
+- 2018/12/21
+     - ssrpanel-v2ray go版本 启用新的分支 easonsummer/ssrpanel-v2ray-docker:go
+
 - 2018/12/16
      - ssrpanel-v2ray 版本升级到 0.0.3 启用新的分支 easonsummer/ssrpanel-v2ray-docker:0.0.3
 
@@ -20,6 +23,8 @@ yum -y install epel-release
 yum -y install python-pip
 pip install docker-compose
 ```
+- 下载 go 版 [nginx-go.zip](https://github.com/kszym2002/ssrpanel-be/releases/download/nginx-go/nginx-go.zip)
+
 - 下载 0.0.3 [nginx-0.0.3.zip](https://github.com/kszym2002/ssrpanel-be/releases/download/nginx-0.0.3/nginx-0.0.3.zip)
 
 - 下载 [nginx.zip](https://github.com/kszym2002/ssrpanel-be/releases/download/nginx/nginx.zip) 
