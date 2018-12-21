@@ -74,6 +74,8 @@ docker-compose up -d
      
 ## 配置修改
 **v2ray**
+- go config.json(ws+tls) 样式已经给出 990\7781端口 不要修改
+
 - config.json
     - 已经配置好 `WS`方式 端口`990`  WS路径为`/panda` [传入端口`7781(0.0.3以上不用管)]`
     - 勿更改`990`端口，此端口不在公网出现不占用你公网端口 
@@ -84,7 +86,7 @@ docker-compose up -d
 <img align="right" src="https://github.com/kszym2002/ssrpanel-be/blob/master/p1.png"/>
 
 
-
+- go 没有config.properties
 - config.properties
     - `v2ray.grpc.port=7781` 与修改后的传入端口一致 (0.0.3以上不用管)
     - `v2ray.alter-id=16` 与前端一致
