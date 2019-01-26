@@ -13,6 +13,8 @@
 
 - 方法2
    - 也可以直接下载
+
+
 `wget https://github.com/kszym2002/dockerfiles/raw/master/vnet-docker/config.json`
 
 ## 编辑config.json
