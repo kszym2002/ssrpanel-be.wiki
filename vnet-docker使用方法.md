@@ -42,7 +42,7 @@
 
 ## vnet docker-compose.yml 写法
 
-'''
+```
  vnet:
     image: easonsummer/vnet-docker
     restart: always
@@ -53,4 +53,5 @@
       options:
         max-size: "10m"
         max-file: "3"
-'''
+
+```
