@@ -7,6 +7,7 @@
 `wget https://github.com/kszym2002/dockerfiles/raw/master/vnet-docker/config.json`
 
 ## 编辑config.json
+```
 {
     "mode": "db",
     "dbconfig": {
@@ -24,6 +25,6 @@
         "udp_timeout": 0  //udp超时
     }
 }
-
+```
 ## 运行vnet
 `docker run -d --network=host -v /vnet/config.json:/vnet/config.json --name=vnet --restart=always --log-opt max-size=10m --log-opt max-file=3 easonsummer/vnet-docker`
