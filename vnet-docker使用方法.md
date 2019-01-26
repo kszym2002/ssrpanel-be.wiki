@@ -1,7 +1,13 @@
 ## 取出config.json
 `docker run -d --network=host --name=vnet easonsummer/vnet-docker`
+
+
+
 `docker cp vnet:/vnet/config.json /vnet/config.json`
+
 `docker rm -f vnet`
+
+
 - 后面一个/vnet/config.json 可以自定义
 - 也可以直接下载
 `wget https://github.com/kszym2002/dockerfiles/raw/master/vnet-docker/config.json`
