@@ -39,3 +39,17 @@
 ```
 ## 运行vnet
 `docker run -d --network=host -v /vnet/config.json:/vnet/config.json --name=vnet --restart=always --log-opt max-size=10m --log-opt max-file=3 easonsummer/vnet-docker`
+
+## vnet docker-compose.yml 写法
+'''
+ vnet:
+    image: easonsummer/vnet-docker
+    restart: always
+    network_mode: "host"
+    volumes:
+      - ./vnet/config.json:/vnet/config.json
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+'''
