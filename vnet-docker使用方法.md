@@ -22,18 +22,25 @@
 {
     "mode": "db",
     "dbconfig": {
-        "host": "", //数据库地址
-        "user": "", //数据库用户名
-        "passwd": "",//数据库密码
-        "port": "", //数据库端口号
-        "database": "", //数据库表名
-        "rate": 0,//流量比例
-        "NodeId": 0,//节点号
-        "SyncTime": 3000000000 //同步时间
+        "host": "",
+        "user": "",
+        "passwd": "",
+        "port": "",
+        "database": "",
+        "rate": -1,
+        "NodeId": 0,
+        "sync_time": 0,
+        "online_sync_time": 0
     },
     "shadowsocks_options": {
-        "tcp_timeout": 0, //tcp超时
-        "udp_timeout": 0  //udp超时
+        "connect_timeout": 3000,
+        "tcp_switch": "true",
+        "udp_switch": "true"
+    },
+    "dns_options": {
+        "dns1": "8.8.8.8:53",
+        "dns2": "8.8.4.4:53",
+        "ipv4_prefer": false
     }
 }
 ```
