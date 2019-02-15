@@ -1,3 +1,8 @@
+## 版本
+easonsummer/vnet-docker  最新版本现在是0.0.5
+
+easonsummer/vnet-docker:0.0.4 旧版
+
 ## 取出config.json
 - 方法1
 
