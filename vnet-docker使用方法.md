@@ -30,7 +30,8 @@
         "rate": -1,
         "NodeId": 0,
         "sync_time": 0,
-        "online_sync_time": 0
+        "online_sync_time": 0,
+        "level": -1
     },
     "shadowsocks_options": {
         "connect_timeout": 3000,
