@@ -20,7 +20,7 @@
 - 至此完成汽油仓库部署可以使用 `https://hub.do.com/v2/_catalog` 查看私有仓库的镜像
 
 ## 登陆私有库
-- `docker login -u username https://127.0.0.1:5000`
+- `docker login hub.do.com`
 
 ## 创建vnet 镜像
 - vnet 由于作者没有提供在最小镜像alpine中运行的预编译版本 所以现在有两种Dockerfile 一种从源代码编译 一种从Releases获取更新
