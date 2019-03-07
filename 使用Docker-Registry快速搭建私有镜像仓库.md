@@ -9,13 +9,52 @@
   - mkdir /docker/date （私有库数据存储）
 
 - 运行容器
-  - ''
-     
+  - 'docker run -d -p 127.0.0.1:5000:5000 --restart=always --name registry -v /ea-docker/date:/var/lib/registry  registry'
+
+- 宝塔建立一个网站
+  - 例：hub.do.com
+  - 在设置中选择反向代理 填入http://127.0.0.1:5000。点击启用反向代理
+  - 在设置中选择网站目录 点击密码访问
+  - 在设置中选择SSL 设置证书
+
+- 至此完成汽油仓库部署可以使用 https://hub.do.com/v2/_catalog 查看私有仓库的镜像
+
 ## 登陆私有库
 - 'docker login -u username https://127.0.0.1:5000'
 
 ## 以vnet为例 上传到私有仓库中
-- 
+- vnet 由于作者没有提供在最小镜像中运行的预编译版本 所以现在有两种Dockerfile 一种从源代码编译 一种从Releases获取更新
+  - Dockerfile 源码编译 最小镜像 8M
+'''
+FROM golang as builder
+RUN apt update && apt install git -y
+RUN git clone https://github.com/rc452860/vnet.git /usr/local/go/src/github.com/rc452860/vnet
+RUN cd /usr/local/go/src/github.com/rc452860/vnet/cmd/server/ && \
+go build --ldflags '-linkmode external -extldflags "-static"'
+FROM alpine:3.8
+ARG TZ="Asia/Shanghai"
+ENV TZ ${TZ}
+RUN apk upgrade --update \
+&& apk add bash tzdata \
+&& ln -sf /usr/share/zoneinfo/${TZ} /etc/localtime \
+&& echo ${TZ} > /etc/timezone \
+&& rm -rf /var/cache/apk/*
+COPY --from=builder /usr/local/go/src/github.com/rc452860/vnet/cmd/server/ /vnet
+WORKDIR /vnet
+CMD ./server
+'''
 
-
+- Dockerfile 从Releases获取更新
+'''
+FROM ubuntu:16.04
+ARG TZ="Asia/Shanghai"
+ENV TZ ${TZ}
+RUN apt-get update \
+&& apt install tzdata
+RUN ln -sf /usr/share/zoneinfo/${TZ} /etc/localtime \
+&& echo ${TZ} > /etc/timezone
+RUN wget -O vnet "https://github.com/rc452860/vnet/releases/download/v0.0.5/vnet_linux_amd64"
+RUN chmod +x /root/vnet
+CMD ./vnet    
+'''
 
