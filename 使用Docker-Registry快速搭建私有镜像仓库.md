@@ -45,7 +45,7 @@ WORKDIR /vnet
 CMD ./server
 ```
 
-- Dockerfile 从Releases获取更新 60M
+   - Dockerfile 从Releases获取更新 60M
 ```
 FROM ubuntu:16.04
 ARG TZ="Asia/Shanghai"
