@@ -20,10 +20,10 @@
 - 至此完成汽油仓库部署可以使用 `https://hub.do.com/v2/_catalog` 查看私有仓库的镜像
 
 ## 登陆私有库
-- 'docker login -u username https://127.0.0.1:5000'
+- `docker login -u username https://127.0.0.1:5000`
 
-## 以vnet为例 上传到私有仓库中
-- vnet 由于作者没有提供在最小镜像中运行的预编译版本 所以现在有两种Dockerfile 一种从源代码编译 一种从Releases获取更新
+## 创建vnet 镜像
+- vnet 由于作者没有提供在最小镜像alpine中运行的预编译版本 所以现在有两种Dockerfile 一种从源代码编译 一种从Releases获取更新
   - Dockerfile 源码编译 最小镜像 8M
 ```
 FROM golang as builder
@@ -40,11 +40,12 @@ RUN apk upgrade --update \
 && echo ${TZ} > /etc/timezone \
 && rm -rf /var/cache/apk/*
 COPY --from=builder /usr/local/go/src/github.com/rc452860/vnet/cmd/server/ /vnet
+ADD ./hkt/config.json /root/config.json ##个性化操作
 WORKDIR /vnet
 CMD ./server
 ```
 
-- Dockerfile 从Releases获取更新
+- Dockerfile 从Releases获取更新 60M
 ```
 FROM ubuntu:16.04
 ARG TZ="Asia/Shanghai"
@@ -54,7 +55,30 @@ RUN apt-get update \
 RUN ln -sf /usr/share/zoneinfo/${TZ} /etc/localtime \
 && echo ${TZ} > /etc/timezone
 RUN wget -O vnet "https://github.com/rc452860/vnet/releases/download/v0.0.5/vnet_linux_amd64"
+ADD ./hkt/config.json /root/config.json   ##个性化操作
 RUN chmod +x /root/vnet
 CMD ./vnet    
 ```
+- 创建vnet目录 创建Dockerfile文件写入上面的例子 创建镜像
+ - `docker build -t 127.0.0.1:5000/vnet:hkt .`
+
+- 可以在vnet目录下创建个性化的config.json 比如创建HKT目录放置配置好的hkt服务器用的config.json文件
+
+## 上传vnet镜像到私有仓库中
+- `docker push 127.0.0.1:5000/vnet:hkt`
+
+- 使用`curl http://127.0.0.1:5000/v2/_catalog`查看镜像
+  - 返回值 `{"repositories":["vnet"]}`
+
+- 使用`curl http://127.0.0.1:5000/v2/vnet/tags/list`查看分支
+  - 返回值 `{"name":"vnet","tags":["hkt"]}`
+
+## 下载镜像
+  - 登陆自己的私有仓库
+    - `docker login hub.do.com` 
+
+  - 部署容器
+    - `docker run -d -name=vnet --network=host hub.do.com/vnet:hkt` 
+
+
 
