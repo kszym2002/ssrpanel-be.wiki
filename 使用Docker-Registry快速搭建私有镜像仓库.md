@@ -21,7 +21,58 @@
 
 ## 登陆私有库
 - `docker login hub.do.com`
+## 创建caddy 镜像
+- Dockerfile
+```
+FROM abiosoft/caddy:builder as builder
 
+ARG version="0.11.5"
+ARG plugins="git,filebrowser,cors,realip,expires,cache"
+
+# process wrapper
+RUN go get -v github.com/abiosoft/parent
+
+RUN VERSION=${version} PLUGINS=${plugins} ENABLE_TELEMETRY=false /bin/sh /usr/bin/builder.sh
+
+#
+# Final stage
+#
+FROM alpine:3.8
+LABEL maintainer "Abiola Ibrahim <abiola89@gmail.com>"
+
+ARG version="0.11.5"
+LABEL caddy_version="$version"
+
+# Let's Encrypt Agreement
+ENV ACME_AGREE="false"
+
+# Telemetry Stats
+ENV ENABLE_TELEMETRY="false"
+
+RUN apk add --no-cache openssh-client git
+
+# install caddy
+COPY --from=builder /install/caddy /usr/bin/caddy
+
+# validate install
+RUN /usr/bin/caddy -version
+RUN /usr/bin/caddy -plugins
+
+EXPOSE 80 443 2015
+VOLUME /root/.caddy /srv
+WORKDIR /srv
+
+COPY Caddyfile /etc/Caddyfile  ##放入自定义文件
+COPY index.html /srv/index.html  ##放入自定义网页文件
+COPY do.com.crt /etc/do.com.crt  ##放入自定义证书
+COPY do.com.key /etc/do.com.key ##放入自定义证书
+
+# install process wrapper
+COPY --from=builder /go/bin/parent /bin/parent
+
+ENTRYPOINT ["/bin/parent", "caddy"]
+CMD ["--conf", "/etc/Caddyfile", "--log", "stdout", "--agree=$ACME_AGREE"]
+```
 ## 创建vnet 镜像
 - vnet 由于作者没有提供在最小镜像alpine中运行的预编译版本 所以现在有两种Dockerfile 一种从源代码编译 一种从Releases获取更新
   - Dockerfile 源码编译 最小镜像 8M
