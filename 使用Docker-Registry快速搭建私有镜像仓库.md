@@ -62,7 +62,7 @@ EXPOSE 80 443 2015
 VOLUME /root/.caddy /srv
 WORKDIR /srv
 
-COPY Caddyfile /etc/Caddyfile  ##放入自定义文件
+COPY Caddyfile /etc/Caddyfile  ##放入自定义配置文件
 COPY index.html /srv/index.html  ##放入自定义网页文件
 COPY do.com.crt /etc/do.com.crt  ##放入自定义证书
 COPY do.com.key /etc/do.com.key ##放入自定义证书
