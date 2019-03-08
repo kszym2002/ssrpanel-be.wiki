@@ -37,7 +37,7 @@ pip install docker-compose
 - 下载 go 版 [caddy-go.zip](https://github.com/kszym2002/ssrpanel-be/releases/download/caddy-go/caddy-go.zip)
 
 - 解压
-    - `wget https://github.com/kszym2002/ssrpanel-be/releases/download/caddy/caddy-go.zip`
+    - `wget https://github.com/kszym2002/ssrpanel-be/releases/download/caddy-go/caddy-go.zip`
     - `unzip caddy-go.zip -d caddy`
 
 ## docker-compose 使用说明
