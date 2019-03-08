@@ -2,6 +2,9 @@
 [请看这里](https://github.com/kszym2002/ssrpanel-be/wiki/ssrmu-%E4%B8%8E-v2ray-%E5%AE%B9%E5%99%A8%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97-%E4%B8%8E%E7%89%88%E6%9C%AC%E9%80%89%E6%8B%A9)
 
 ## 更新日志
+- 2019/3/8
+     - 放弃java版本，默认版本切换到go版本
+
 - 2018/12/21
      - ssrpanel-v2ray go版本 启用新的分支 easonsummer/ssrpanel-v2ray-docker:go
 
@@ -31,16 +34,11 @@ yum -y install epel-release
 yum -y install python-pip
 pip install docker-compose
 ```
-- 下载 go 版 [nginx-go.zip](https://github.com/kszym2002/ssrpanel-be/releases/download/nginx-go/nginx-go.zip)
-
-
-- 下载 0.0.3 [caddy-0.0.3.zip](https://github.com/kszym2002/ssrpanel-be/releases/download/caddy-0.0.3/caddy-0.0.3.zip)
-
-- 下载 [caddy.zip](https://github.com/kszym2002/ssrpanel-be/releases/download/nginx/caddy.zip) 
+- 下载 go 版 [caddy-go.zip](https://github.com/kszym2002/ssrpanel-be/releases/download/caddy-go/caddy-go.zip)
 
 - 解压
-    - `wget https://github.com/kszym2002/ssrpanel-be/releases/download/caddy/caddy-0.0.3.zip`
-    - `unzip caddy-0.0.3.zip -d caddy`
+    - `wget https://github.com/kszym2002/ssrpanel-be/releases/download/caddy/caddy-go.zip`
+    - `unzip caddy-go.zip -d caddy`
 
 ## docker-compose 使用说明
 - 进入实例目录
@@ -83,34 +81,8 @@ docker-compose up -d
      
 ## 配置修改
 **v2ray**
-- go config.json(ws+tls) 样式已经给出 990\7781端口 不要修改
-
-- config.json
-    - 已经配置好 `WS`方式 端口`990`  WS路径为`/panda` [传入端口`7781(0.0.3以上不用管)]`
-    - 勿更改`990`端口，此端口不在公网出现不占用你公网端口 
-    - 传入端口修改后 请记得之后出现这个端口都要相应更改
-    - WS路径更改的 请相应更新 `……/caddy/caddyfile` 配置下`proxy /panda v2ray:990`
--go版没有config.properties
-- config.properties
-    - `v2ray.grpc.port=7781` 与修改后的传入端口一致  (0.0.3以上不用管)
-    - `v2ray.alter-id=16` 与前端一致
-    - `node.id=1` 与前端ID一致
-    - `node.traffic-rate=1.0` 与前端流量比一致
-    - 数据库部分修改成自己的
-
-
-
-
-
-
-- docker-compose.yml
-    - 当你的传入端口发生改变 请修改 (0.0.3以上不用管)
-        - `ports:`
-        - `- "7781:7781"`
-
-
-
-
+- config.json(ws+tls) 样式已经给出 990\7781端口 不要修改
+- 修改相应的 `nodeId` 和 mysql信息
 
 **caddy**
 - 证书由caddy帮你完成签发，你无需配置证书
